@@ -1,23 +1,22 @@
-# Write a python program to reverse a number
+def reverse_number(number):
+    remaining = abs(number)
+    reversed_number = 0
+    while remaining > 0:
+        remaining, digit = divmod(remaining, 10)
+        reversed_number = reversed_number * 10 + digit
 
-def revers_number(number):
-    revers_number = 0
-    while number > 0:
-        digit = number % 10
-        revers_number =revers_number * 10 + digit
-        number = number // 10
-    return revers_number
-number = int(input("Enter desired number: "))
-revers_number = revers_number(number)
-print("Original number : ",number)
-print("Reversed number : ",revers_number)
+    return -reversed_number if number < 0 else reversed_number
 
-# Simplified version 
 
-'''num = int(input("Enter desired number: "))
-reversed_num = 0
-while num != 0:
-    digit = num % 10 
-    reversed_num = reversed_num*10 + digit
-    num//=10
-print("Reversed Number: "+str(reversed_num))'''
+def main():
+    try:
+        number = int(input("Enter a whole number: "))
+    except ValueError:
+        raise SystemExit("Enter a whole number, such as 120 or -120.")
+
+    print(f"Original number: {number}")
+    print(f"Reversed number: {reverse_number(number)}")
+
+
+if __name__ == "__main__":
+    main()
