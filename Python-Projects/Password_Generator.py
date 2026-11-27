@@ -1,37 +1,37 @@
 import secrets
 import string
-import random
 
-lower = string.ascii_lowercase
-upper = string.ascii_uppercase
-digits = string.digits
-special = string.punctuation
-allChars = lower + upper + digits + special
-password = ""
 
-pwLen = int(input("Password Length : "))
-minLower = int(input("Lower Case : "))
-minUpper = int(input("Upper Case : "))
-minDigits = int(input("Digits : "))
-minSpec = int(input("Special Characters : "))
+def main():
+    try:
+        length = int(input("Password length: "))
+        minimums = [
+            (string.ascii_lowercase, int(input("Minimum lowercase letters: "))),
+            (string.ascii_uppercase, int(input("Minimum uppercase letters: "))),
+            (string.digits, int(input("Minimum digits: "))),
+            (string.punctuation, int(input("Minimum special characters: "))),
+        ]
+    except ValueError:
+        raise SystemExit("Enter whole numbers for the length and character counts.")
 
-for i in range(minLower):
-    password += "".join(random.choice(secrets.choice(lower)))
+    if length < 1:
+        raise SystemExit("Password length must be at least 1.")
+    if any(count < 0 for _, count in minimums):
+        raise SystemExit("Minimum character counts cannot be negative.")
 
-for i in range(minUpper):
-    password += "".join(random.choice(secrets.choice(upper)))
+    required = sum(count for _, count in minimums)
+    if required > length:
+        raise SystemExit("Minimum character counts exceed the password length.")
 
-for i in range(minDigits):
-    password += "".join(random.choice(secrets.choice(digits)))
+    password = []
+    for alphabet, count in minimums:
+        password.extend(secrets.choice(alphabet) for _ in range(count))
 
-for i in range(minSpec):
-    password += "".join(random.choice(secrets.choice(special)))
+    all_characters = string.ascii_letters + string.digits + string.punctuation
+    password.extend(secrets.choice(all_characters) for _ in range(length - required))
+    secrets.SystemRandom().shuffle(password)
+    print("".join(password))
 
-remaining = pwLen - minLower - minUpper - minDigits - minSpec
 
-for i in range(remaining):
-    password += "".join(random.choice(secrets.choice(allChars)))
-
-password = list(password)
-random.shuffle(password)
-print("".join(password)) 
+if __name__ == "__main__":
+    main()
